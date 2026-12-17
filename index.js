@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import { connectDB } from "./config/db.js";
+import { notFound, errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -15,6 +16,9 @@ app.get("/", (req, res) => {
   res.json({ success: true, message: "Bechedaw API is running" });
 });
 
+app.use(notFound);
+app.use(errorHandler);
+
 connectDB()
   .then(() => {
     app.listen(port, () => console.log(`Server running on port ${port}`));
@@ -23,4 +27,3 @@ connectDB()
     console.error("Failed to connect to MongoDB:", err.message);
     process.exit(1);
   });
-  
