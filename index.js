@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import { connectDB } from "./config/db.js";
+import routes from "./routes/index.js";
 import { notFound, errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
@@ -15,6 +16,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({ success: true, message: "Bechedaw API is running" });
 });
+
+app.use("/api", routes);
 
 app.use(notFound);
 app.use(errorHandler);
