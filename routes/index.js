@@ -5,6 +5,7 @@ import usersRoutes from "../modules/users/users.routes.js";
 import sellerApplicationsRoutes from "../modules/sellerApplications/sellerApplications.routes.js";
 import notificationsRoutes from "../modules/notifications/notifications.routes.js";
 import adminRoutes from "../modules/admin/admin.routes.js";
+import ordersRoutes from "../modules/orders/orders.routes.js";
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.use("/users", usersRoutes);
 router.use("/seller-applications", sellerApplicationsRoutes);
 router.use("/notifications", notificationsRoutes);
 router.use("/admin", adminRoutes);
+router.use("/orders", ordersRoutes);
 
 export default router;
