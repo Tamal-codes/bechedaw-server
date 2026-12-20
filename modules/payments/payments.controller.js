@@ -3,6 +3,7 @@ import * as service from "./payments.service.js";
 
 // Buyer "Pay now" চাপলে: Stripe-এর payment পেজের লিংক ফেরত দেয়
 export const checkout = asyncHandler(async (req, res) => {
+    console.log("CHECKOUT REQUEST CAME");
   const data = await service.startCheckout(req.user, req.body);
   res.status(201).json({ success: true, data });
 });

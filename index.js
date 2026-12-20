@@ -6,6 +6,12 @@ import routes from "./routes/index.js";
 import { notFound, errorHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
+
+app.use((req, res, next) => {
+  console.log("REQUEST:", req.method, req.url);
+  next();
+});
+
 const port = process.env.PORT || 5000;
 
 const allowedOrigins = (process.env.CLIENT_URLS || "http://localhost:3000").split(",");
@@ -30,4 +36,3 @@ connectDB()
     console.error("Failed to connect to MongoDB:", err.message);
     process.exit(1);
   });
-  

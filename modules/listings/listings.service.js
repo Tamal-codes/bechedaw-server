@@ -13,15 +13,19 @@ const SORTS = {
   popular: { views: -1, createdAt: -1 },
 };
 
-// category-র নাম জোড়া লাগায় এবং শুধু public field রাখে
+// category ও seller-এর তথ্য জোড়া লাগায় এবং শুধু public field রাখে
 const publicPipelineTail = [
   { $lookup: { from: "categories", localField: "categoryId", foreignField: "_id", as: "category" } },
   { $unwind: { path: "$category", preserveNullAndEmptyArrays: true } },
+  { $lookup: { from: "users", localField: "sellerId", foreignField: "_id", as: "seller" } },
+  { $unwind: { path: "$seller", preserveNullAndEmptyArrays: true } },
   {
     $project: {
       title: 1, description: 1, images: 1, price: 1, condition: 1, location: 1,
       isFeatured: 1, views: 1, createdAt: 1, sellerId: 1, categoryId: 1,
       categoryName: "$category.name",
+      sellerName: "$seller.name",
+      sellerBusinessName: "$seller.businessName",
     },
   },
 ];
