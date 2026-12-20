@@ -7,6 +7,7 @@ import notificationsRoutes from "../modules/notifications/notifications.routes.j
 import adminRoutes from "../modules/admin/admin.routes.js";
 import ordersRoutes from "../modules/orders/orders.routes.js";
 import paymentsRoutes from "../modules/payments/payments.routes.js";
+import reviewsRoutes from "../modules/reviews/reviews.routes.js";
 
 const router = Router();
 
@@ -18,5 +19,6 @@ router.use("/notifications", notificationsRoutes);
 router.use("/admin", adminRoutes);
 router.use("/orders", ordersRoutes);
 router.use("/payments", paymentsRoutes);
+router.use("/reviews", reviewsRoutes);
 
 export default router;
