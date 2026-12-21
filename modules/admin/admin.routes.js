@@ -10,11 +10,19 @@ import {
   unfeature,
   remove as removeListing,
 } from "./admin.listings.controller.js";
+import { getUsers, getOne, ban, unban, promote } from "./admin.users.controller.js";
 
 const router = Router();
 
 // এই ফাইলের সব route শুধু admin-এর জন্য
 router.use(verifyJWT, verifyRole("admin"));
+
+// Users
+router.get("/users", getUsers);
+router.get("/users/:id", getOne);
+router.patch("/users/:id/ban", ban);
+router.patch("/users/:id/unban", unban);
+router.patch("/users/:id/promote", promote);
 
 // Sellers
 router.get("/sellers", getSellers);
