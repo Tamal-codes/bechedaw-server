@@ -8,6 +8,7 @@ import adminRoutes from "../modules/admin/admin.routes.js";
 import ordersRoutes from "../modules/orders/orders.routes.js";
 import paymentsRoutes from "../modules/payments/payments.routes.js";
 import reviewsRoutes from "../modules/reviews/reviews.routes.js";
+import aiRoutes from "../modules/ai/ai.routes.js";
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use("/admin", adminRoutes);
 router.use("/orders", ordersRoutes);
 router.use("/payments", paymentsRoutes);
 router.use("/reviews", reviewsRoutes);
+router.use("/ai", aiRoutes);
 
 export default router;
