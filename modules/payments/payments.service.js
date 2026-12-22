@@ -133,6 +133,14 @@ export async function verifyAndComplete(sessionId) {
     },
   );
 
+  // বিক্রি হয়ে গেলে listing আর public তালিকায় থাকবে না
+  await getDB()
+    .collection("listings")
+    .updateOne(
+      { _id: order.listingId },
+      { $set: { status: "sold", isFeatured: false, updatedAt: new Date() } },
+    );
+
   const listing = await getDB().collection("listings").findOne({ _id: order.listingId });
 
   await createNotification({

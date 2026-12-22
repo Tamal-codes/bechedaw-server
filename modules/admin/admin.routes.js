@@ -11,6 +11,13 @@ import {
   remove as removeListing,
 } from "./admin.listings.controller.js";
 import { getUsers, getOne, ban, unban, promote } from "./admin.users.controller.js";
+import {
+  list as listCategories,
+  create as createCategory,
+  update as updateCategory,
+  remove as removeCategory,
+} from "./admin.categories.controller.js";
+import { list as listOrders, refund } from "./admin.orders.controller.js";
 
 const router = Router();
 
@@ -36,5 +43,15 @@ router.patch("/listings/:id/reject", rejectListing);
 router.patch("/listings/:id/feature", feature);
 router.patch("/listings/:id/unfeature", unfeature);
 router.delete("/listings/:id", removeListing);
+
+// Categories
+router.get("/categories", listCategories);
+router.post("/categories", createCategory);
+router.patch("/categories/:id", updateCategory);
+router.delete("/categories/:id", removeCategory);
+
+// Orders
+router.get("/orders", listOrders);
+router.patch("/orders/:id/refund", refund);
 
 export default router;
